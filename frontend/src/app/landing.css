@@ -20,3 +20,55 @@
   width: 100%;
   height: auto;
 }
+
+/* The hero's logo, animated once (LogoIntro.tsx: a canvas, then logo.svg). Large on purpose: smaller, the motion reads as a flicker. */
+.lp-logo {
+  position: relative;
+  width: 96px;
+  height: 96px;
+}
+@media (min-width: 640px) {
+  .lp-logo {
+    width: 136px;
+    height: 136px;
+  }
+}
+/* a soft light behind the tile */
+.lp-logo::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--accent) 38%, transparent),
+    transparent
+  );
+  animation: lp-halo 1.2s ease-out both;
+}
+.lp-logo > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* the canvas has room above the tile: the amber carton falls in from there */
+.lp-logo-canvas {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+@keyframes lp-halo {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-logo::before {
+    animation: none;
+  }
+}

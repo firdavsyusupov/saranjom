@@ -99,7 +99,8 @@ const preview = await browser.newPage({ baseURL: app, viewport: { width: 1200, h
 await preview.route('**/shots/*', r => r.fulfill({ path: `${site}${new URL(r.request().url()).pathname}` }))
 await prefs(preview)
 await open(preview, '/')
-await preview.addStyleTag({ content: '.lp header > :last-child { visibility: hidden }' })
+// the hero's big logo would push the text off the picture; the header's small one names us
+await preview.addStyleTag({ content: '.lp header > :last-child { visibility: hidden } .lp-logo { display: none }' })
 await preview.screenshot({ path: `${site}/og.jpg`, type: 'jpeg', quality: 85 })
 console.log('og.jpg')
 await browser.close()

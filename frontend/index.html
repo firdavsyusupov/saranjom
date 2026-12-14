@@ -14,6 +14,25 @@
       href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap"
     />
     <title>Saranjom</title>
+    <!-- While the app loads (its files, then who is logged in) the page is empty: the logo shows there, but
+         only after 0.4 s, so a quick load never flashes it. Pure CSS: it shows while #root is empty. -->
+    <style>
+      .boot {
+        display: none;
+      }
+      #root:empty + .boot {
+        display: grid;
+        position: fixed;
+        inset: 0;
+        place-items: center;
+        animation: boot-in 0.3s 0.4s both;
+      }
+      @keyframes boot-in {
+        from {
+          opacity: 0;
+        }
+      }
+    </style>
     <!-- what search engines and link previews (Telegram, Instagram, Facebook) show; they don't run the app,
          so this is the only text they see. og.jpg is retaken by scripts/screenshots.sh. -->
     <meta name="description" content="Ulgurji savdo uchun dastur: qarzlar, ombor, buyurtmalar, kassa va foyda bir joyda. 1C bilan birga ishlaydi. Demoni roʻyxatdan oʻtmasdan koʻring." />
@@ -29,6 +48,7 @@
   </head>
   <body>
     <div id="root"></div>
+    <div class="boot" aria-hidden="true"><img src="/logo-small.svg" alt="" width="56" height="56" /></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -11,6 +11,7 @@ import { Controls, errorKey } from './Auth'
 import Backdrop from './Backdrop'
 import type { Key } from './i18n'
 import { usePrefs } from './prefs'
+import LogoIntro from './LogoIntro'
 import { enterDemo } from './session'
 import './landing.css'
 
@@ -126,6 +127,9 @@ export default function Landing() {
         <main className="grid gap-20 sm:gap-28">
           <section className="rise grid items-center gap-10 lg:grid-cols-[5fr_7fr]">
             <div className="grid gap-5">
+              <div className="mb-3">
+                <LogoIntro />
+              </div>
               <p className="text-sm font-semibold tracking-wide text-(--accent) uppercase">{t('lpEyebrow')}</p>
               <h1 className="text-4xl leading-[1.1] font-bold tracking-tight text-balance sm:text-5xl">{t('lpHead')}</h1>
               <p className="text-lg text-pretty text-muted-foreground">{t('lpSub')}</p>
