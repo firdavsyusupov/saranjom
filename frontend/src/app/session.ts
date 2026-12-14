@@ -1,5 +1,5 @@
 // Who is logged in, shared through TanStack Query so every part of the app sees the same answer.
-import { queryOptions, useQuery, useQueryClient } from '@tanstack/react-query'
+import { queryOptions, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query'
 import { api, ApiError, type Me, type Permission } from './api'
 
 export const meQuery = queryOptions({
@@ -19,13 +19,29 @@ export const meQuery = queryOptions({
 
 export const useMe = () => useQuery(meQuery)
 
-// Whether this server has a demo company anyone may look around (the login screen's button).
+// Where a visitor came from, for links shared with ?from= (saranjom.uz/?from=kanal1): only letters,
+// digits, - and _, so nothing else a link carries ends up in the server's log.
+const source = new URLSearchParams(location.search).get('from')?.replace(/[^\w-]/g, '').slice(0, 32)
+
+// Whether this server has a demo company anyone may look around (the landing page and the login
+// screen's button). Asked once per page load, so it also carries the visitor's source.
+// shortcut: sources are counted from the API's access log, which a deploy clears; store them in the
+// database when paid channels need comparing over weeks.
 export const demoQuery = queryOptions({
   queryKey: ['demo'],
-  queryFn: () => api<{ available: boolean }>('/auth/demo').then((d) => d.available).catch(() => false),
+  queryFn: () =>
+    api<{ available: boolean }>(`/auth/demo${source ? `?from=${source}` : ''}`)
+      .then((d) => d.available)
+      .catch(() => false),
   staleTime: Infinity,
   retry: false,
 })
+
+// Into the demo company as its guest (the landing page and the login screen both offer it).
+export async function enterDemo(qc: QueryClient) {
+  await api('/auth/demo', {})
+  qc.setQueryData(meQuery.queryKey, await api<Me>('/auth/me'))
+}
 
 export function useLogout() {
   const qc = useQueryClient()

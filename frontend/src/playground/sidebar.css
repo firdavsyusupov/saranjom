@@ -77,11 +77,10 @@
   font-weight: 600;
   letter-spacing: -0.03em;
 }
+/* The logo's compact version (the full one turns to specks this small); --c only colours the tile's shadow. */
 .tile-brand {
-  --c: #2b2b30;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  font-size: 16px;
+  --c: #2f5fe0;
+  background: url('/logo-small.svg') center / cover;
 }
 .tile-live {
   --c: #26262b;

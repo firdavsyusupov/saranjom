@@ -249,7 +249,7 @@ export default function Shell({ me, children }: { me: Me; children: ReactNode })
         </button>
 
         <div className="sb-brand">
-          <span className="tile tile-brand" aria-hidden="true">sa</span>
+          <span className="tile tile-brand" aria-hidden="true" />
           <span className="sb-label sb-brand-text">
             <strong className="truncate">{me.company_name}</strong>
             <small>Saranjom</small>

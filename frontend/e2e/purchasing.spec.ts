@@ -7,7 +7,8 @@ test('goods from a supplier add to what we owe; a payment takes it down', async 
   const { product } = await seedShop(page)
 
   await page.goto('/stock/suppliers')
-  await page.getByRole('button', { name: t('addSupplier') }).click()
+  // the empty list repeats the button once it loads; both open the same form
+  await page.getByRole('button', { name: t('addSupplier') }).first().click()
   await page.locator('#supplier-name').fill('Tegirmon MChJ')
   await page.locator('#supplier-inn').fill('305 111 222')
   await page.getByRole('dialog').getByRole('button', { name: t('save') }).click()

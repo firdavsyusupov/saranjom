@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Retakes the README's screenshots (.github/screenshots): the built app in a browser, logged in
-# to a freshly seeded demo company, so they show the app as it is today. Needs the dev Postgres
+# Retakes the README's screenshots (.github/screenshots) and the landing page's pictures and link
+# preview (frontend/public): the built app in a browser, logged in to a freshly seeded demo company, so they show the app as it is today. Needs the dev Postgres
 # running (scripts/dev-db.sh start); makes its own database next to it, like the tests do.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -14,6 +14,8 @@ psql "postgresql://open_erp:open_erp@$PG/postgres" -q \
   -c "DROP DATABASE IF EXISTS $DB WITH (FORCE)" -c "CREATE DATABASE $DB"
 export MAIN_CONFIG__DB__URL="postgresql+asyncpg://open_erp_app:open_erp_app@$PG/$DB"
 export MAIN_CONFIG__DB__MIGRATION_URL="postgresql+asyncpg://open_erp:open_erp@$PG/$DB"
+# the demo's guest (seed_demo adds it), so the landing page is on, as on the public site
+export MAIN_CONFIG__AUTH__DEMO_LOGIN=mehmon
 log="$(mktemp)"
 (cd "$ROOT/app" && $PY -m alembic upgrade head > "$log" 2>&1) || { cat "$log"; exit 1; }
 (cd "$ROOT" && $PY -m app.scripts.seed_demo > "$log" 2>&1) || { cat "$log"; exit 1; }
@@ -34,5 +36,5 @@ for _ in $(seq 60); do
 done
 [ "$code" = 401 ] || { echo "The app didn't start (got $code)" >&2; exit 1; }
 
-mkdir -p "$ROOT/.github/screenshots"
-node e2e/screenshots.mjs "http://localhost:$APP" "$ROOT/.github/screenshots"
+mkdir -p "$ROOT/.github/screenshots" public/shots
+node e2e/screenshots.mjs "http://localhost:$APP" "$ROOT/.github/screenshots" public

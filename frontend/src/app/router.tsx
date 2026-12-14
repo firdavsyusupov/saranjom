@@ -1,5 +1,5 @@
-// The app's addresses. Logged-out visitors get the login screen at any address; after login they
-// stay on the page they asked for.
+// The app's addresses. Logged-out visitors get the landing page at / and the login screen at any other
+// address; after login they stay on the page they asked for (from /login and /signup, the home page).
 import { createRootRoute, createRoute, createRouter, lazyRouteComponent, Outlet } from '@tanstack/react-router'
 import Gate from './Gate'
 import Dashboard from './pages/home/Dashboard'
@@ -45,6 +45,9 @@ const root = createRootRoute({
 const app = createRoute({ getParentRoute: () => root, id: 'app', component: Gate })
 // the owner's overview
 const home = createRoute({ getParentRoute: () => app, path: '/', component: Dashboard })
+// the landing page's buttons: Gate shows the login card on its tab, or sends someone logged in home
+const login = createRoute({ getParentRoute: () => app, path: '/login', component: () => null })
+const signup = createRoute({ getParentRoute: () => app, path: '/signup', component: () => null })
 const customers = createRoute({
   getParentRoute: () => app,
   path: '/customers',
@@ -236,7 +239,7 @@ const prototype = createRoute({
   component: lazyRouteComponent(() => import('./pages/Prototype')),
 })
 
-const tree = root.addChildren([app.addChildren([home, orders, newOrder, ordersReport, order, salesReturn, debts, payments, cash, profit, tasks, customers, customer, statement, products, product, stock, stockCount, stockDocuments, newStockDocument, stockDocument, suppliers, supplier, staff]), ...(import.meta.env.DEV ? [prototype] : [])])
+const tree = root.addChildren([app.addChildren([home, login, signup, orders, newOrder, ordersReport, order, salesReturn, debts, payments, cash, profit, tasks, customers, customer, statement, products, product, stock, stockCount, stockDocuments, newStockDocument, stockDocument, suppliers, supplier, staff]), ...(import.meta.env.DEV ? [prototype] : [])])
 
 // 'root': unknown addresses always use the root's not-found page, which keeps the login-or-app frame
 export const router = createRouter({ routeTree: tree, notFoundMode: 'root' })

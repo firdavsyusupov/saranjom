@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100">
+  <!-- Saranjom: cartons on a rack in the shape of an S, the last (amber) one just put in its place. Also the tab icon. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5a96ff"/><stop offset=".55" stop-color="#2f5fe0"/><stop offset="1" stop-color="#3b2fc9"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <!-- a carton: body, lid band, a strip of tape -->
+    <symbol id="box" viewBox="0 0 10.5 10.5">
+      <rect width="10.5" height="10.5" rx="2" fill="#fff"/>
+      <path d="M0 3.57V2Q0 0 2 0H8.5Q10.5 0 10.5 2V3.57Z" fill="#d9e4ff"/>
+      <rect x="4.305" width="1.89" height="3.57" fill="#7d9cf0"/>
+    </symbol>
+    <symbol id="last" viewBox="0 0 10.5 10.5">
+      <rect width="10.5" height="10.5" rx="2" fill="#ffb547"/>
+      <path d="M0 3.57V2Q0 0 2 0H8.5Q10.5 0 10.5 2V3.57Z" fill="#ffd58f"/>
+      <rect x="4.305" width="1.89" height="3.57" fill="#e8902a"/>
+    </symbol>
+  </defs>
+  <rect width="100" height="100" rx="24" fill="url(#bg)"/>
+  <rect width="100" height="100" rx="24" fill="url(#shine)"/>
+  <!-- the rack: two uprights, a shelf under each row -->
+  <g fill="#fff" fill-opacity=".55">
+    <rect x="19.5" y="12" width="2.2" height="75.6" rx="1.1"/>
+    <rect x="78.3" y="12" width="2.2" height="75.6" rx="1.1"/>
+    <rect x="20.5" y="26.9" width="59" height="1.7" rx=".85"/>
+    <rect x="20.5" y="40.9" width="59" height="1.7" rx=".85"/>
+    <rect x="20.5" y="54.9" width="59" height="1.7" rx=".85"/>
+    <rect x="20.5" y="68.9" width="59" height="1.7" rx=".85"/>
+    <rect x="20.5" y="82.9" width="59" height="1.7" rx=".85"/>
+  </g>
+  <!-- the S, row by row: four places a shelf, 13.5 apart -->
+  <use xlink:href="#box" x="38" y="16" width="10.5" height="10.5"/>
+  <use xlink:href="#box" x="51.5" y="16" width="10.5" height="10.5"/>
+  <use xlink:href="#last" x="65" y="16" width="10.5" height="10.5"/>
+  <use xlink:href="#box" x="24.5" y="30" width="10.5" height="10.5"/>
+  <use xlink:href="#box" x="38" y="44" width="10.5" height="10.5"/>
+  <use xlink:href="#box" x="51.5" y="44" width="10.5" height="10.5"/>
+  <use xlink:href="#box" x="65" y="58" width="10.5" height="10.5"/>
+  <use xlink:href="#box" x="24.5" y="72" width="10.5" height="10.5"/>
+  <use xlink:href="#box" x="38" y="72" width="10.5" height="10.5"/>
+  <use xlink:href="#box" x="51.5" y="72" width="10.5" height="10.5"/>
+</svg>

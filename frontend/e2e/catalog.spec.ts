@@ -5,7 +5,8 @@ import { api, signUp, t, toast } from './helpers'
 test('a customer added in the form is found in Cyrillic too; a taken ИНН is caught', async ({ page }) => {
   await signUp(page)
   await page.goto('/customers')
-  await page.getByRole('button', { name: t('addCustomer') }).click()
+  // the empty list repeats the button once it loads; both open the same form
+  await page.getByRole('button', { name: t('addCustomer') }).first().click()
   await page.locator('#customer-name').fill('Gʻalla Savdo MChJ')
   await page.locator('#customer-inn').fill('301 234 567')
   await page.getByRole('dialog').getByRole('button', { name: t('save') }).click()
@@ -25,7 +26,8 @@ test('a customer added in the form is found in Cyrillic too; a taken ИНН is c
 test('a product with its price, then a receipt, shows in stock', async ({ page }) => {
   await signUp(page)
   await page.goto('/products')
-  await page.getByRole('button', { name: t('addProduct') }).click()
+  // the empty list repeats the button once it loads; both open the same form
+  await page.getByRole('button', { name: t('addProduct') }).first().click()
   await page.locator('#product-name').fill('Shakar 1 kg')
   await page.locator('[id^="product-price-"]').first().fill('12 500')
   await page.getByRole('dialog').getByRole('button', { name: t('save') }).click()

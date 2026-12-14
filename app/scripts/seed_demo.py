@@ -5,8 +5,14 @@
 
 Everything goes through the app's own API (in-process, no server needed), so stock, debts,
 overdue sums and the history come out exactly as real use would make them. Dates are spread over
-the last 60 days and end today. Run it again and it stops: the demo login already exists (sign up
-another company in the app, or empty the database, for a fresh one).
+the last 60 days and end today, which always has sales. Run it again and it stops: the demo login
+already exists (sign up another company in the app, or empty the database, for a fresh one).
+
+The dates age from the day it ran. To refresh it, delete its company as the database owner (every
+table's tenant_id cascades, so nothing is left; anyone logged in to it is logged out), then run this
+again:
+    DELETE FROM tenant WHERE name = 'Barakali Savdo MChJ'
+        AND id = (SELECT tenant_id FROM app_user WHERE username = 'demo');
 
 Demo logins, all with the password demo-12345 (development only: a server sets its own in
 DEMO_PASSWORD):
@@ -346,7 +352,11 @@ async def seed(demo: Demo) -> None:
     confirmed = []
     for n in range(58, -1, -1):
         weekday = (TODAY - timedelta(days=n)).weekday()
-        for _ in range(rnd.choice([0, 1, 1, 2] if weekday < 5 else [0, 0, 1])):
+        count = rnd.choice([0, 1, 1, 2] if weekday < 5 else [0, 0, 1])
+        if n == 0:
+            # a visitor's first look is today's sales: never an empty day
+            count = max(count, 2)
+        for i in range(count):
             c = rnd.choices(customers, weights)[0]
             picked = rnd.sample(products, rnd.randint(1, 4))
             lines = [
@@ -361,8 +371,8 @@ async def seed(demo: Demo) -> None:
             o = await (manager if who.random() < 0.6 else demo).post(
                 "/orders", {"customer_id": c["id"], "date": day(n), "lines": lines}
             )
-            if n <= 1 and rnd.random() < 0.5:
-                continue  # today's and yesterday's drafts, still being put together
+            if n <= 1 and i > 0 and rnd.random() < 0.5:
+                continue  # today's and yesterday's later orders may be drafts, still being put together
             o = await demo.call("POST", f"/orders/{o['id']}/confirm")
             if rnd.random() < 0.04:
                 await demo.call("POST", f"/orders/{o['id']}/cancel")

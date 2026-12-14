@@ -13,7 +13,7 @@ import Backdrop from './Backdrop'
 import { formatDate } from './dates'
 import { LANGS, type Key } from './i18n'
 import { toggleLook, usePrefs } from './prefs'
-import { meQuery } from './session'
+import { enterDemo, meQuery } from './session'
 import '@/playground/spatial.css'
 import '@/playground/sidebar.css'
 import '@/playground/light.css'
@@ -21,11 +21,11 @@ import '@/playground/plain.css'
 import './auth.css'
 
 type T = (k: Key) => string
-type Tab = 'login' | 'signup'
+export type Tab = 'login' | 'signup'
 
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
-function errorKey(e: unknown): Key {
+export function errorKey(e: unknown): Key {
   if (!(e instanceof ApiError)) return 'offline'
   if (e.status === 401) return 'wrong'
   if (e.status === 409) return 'taken'
@@ -38,7 +38,7 @@ function errorKey(e: unknown): Key {
 
 type LastUser = { name: string; login: string }
 
-function readLastUser(): LastUser | null {
+export function readLastUser(): LastUser | null {
   try {
     const v = JSON.parse(localStorage.getItem('last-user') ?? 'null')
     return v && typeof v.name === 'string' && typeof v.login === 'string' ? v : null
@@ -189,16 +189,18 @@ function PasswordInput({ id, t, newPassword, autoFocus }: { id: string; t: T; ne
 }
 
 // Icon buttons for Glass/Plain, Light/Dark and language. The icon shows what you switch to.
-function Controls() {
+// compact: the two look switches leave on narrow phones (the landing page's header has no room).
+export function Controls({ compact }: { compact?: boolean }) {
   const prefs = usePrefs()
   const { lang, setLang, t, dark, frosted } = prefs
   const next = LANGS[(LANGS.findIndex((l) => l.id === lang) + 1) % LANGS.length]
+  const look = compact ? 'max-[400px]:hidden' : undefined
   return (
     <div className="flex items-center gap-1">
-      <Button type="button" size="icon-sm" variant="ghost" title={t(frosted ? 'plain' : 'glass')} aria-label={t(frosted ? 'plain' : 'glass')} onClick={() => toggleLook(prefs, { frosted: !frosted })}>
+      <Button type="button" size="icon-sm" variant="ghost" className={look} title={t(frosted ? 'plain' : 'glass')} aria-label={t(frosted ? 'plain' : 'glass')} onClick={() => toggleLook(prefs, { frosted: !frosted })}>
         {frosted ? <Square key="p" className="auth-kind" /> : <Layers key="g" className="auth-kind" />}
       </Button>
-      <Button type="button" size="icon-sm" variant="ghost" title={t(dark ? 'light' : 'dark')} aria-label={t(dark ? 'light' : 'dark')} onClick={() => toggleLook(prefs, { dark: !dark })}>
+      <Button type="button" size="icon-sm" variant="ghost" className={look} title={t(dark ? 'light' : 'dark')} aria-label={t(dark ? 'light' : 'dark')} onClick={() => toggleLook(prefs, { dark: !dark })}>
         {dark ? <Sun key="s" className="auth-kind" /> : <Moon key="m" className="auth-kind" />}
       </Button>
       <Button type="button" size="sm" variant="ghost" title={next.label} aria-label={`${t('language')}: ${next.label}`} onClick={() => setLang(next.id)}>
@@ -220,7 +222,7 @@ function Banner({ tab, last }: { tab: Tab; last: LastUser | null }) {
     <div className="auth-hero auth-dots auth-sweep relative grid gap-4 overflow-hidden px-7 pt-6 pb-7" data-phase={phase} data-tab={tab}>
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-3">
-          <span className="tile tile-brand" style={{ '--t': '32px' } as CSSProperties} aria-hidden="true">sa</span>
+          <span className="tile tile-brand" style={{ '--t': '32px' } as CSSProperties} aria-hidden="true" />
           <span className="text-lg font-semibold">Saranjom</span>
         </div>
         <Controls />
@@ -252,11 +254,11 @@ function Banner({ tab, last }: { tab: Tab; last: LastUser | null }) {
 
 // ---------- screen ----------
 
-export default function Auth({ demo = false }: { demo?: boolean }) {
+export default function Auth({ demo = false, initialTab = 'login' }: { demo?: boolean; initialTab?: Tab }) {
   const { look, lang, t } = usePrefs()
   const qc = useQueryClient()
   const onAuthed = (me: Me) => qc.setQueryData(meQuery.queryKey, me)
-  const [tab, setTab] = useState<Tab>('login')
+  const [tab, setTab] = useState<Tab>(initialTab)
   const [error, setError] = useState<Key | null>(null)
   const [busy, setBusy] = useState(false)
   const [last, setLast] = useState<LastUser | null>(readLastUser)
@@ -286,8 +288,7 @@ export default function Auth({ demo = false }: { demo?: boolean }) {
     setBusy(true)
     setError(null)
     try {
-      await api('/auth/demo', {})
-      onAuthed(await api<Me>('/auth/me'))
+      await enterDemo(qc)
     } catch (err) {
       setError(errorKey(err))
       setBusy(false)

@@ -187,9 +187,7 @@ export function Sidebar({ active, onNavigate, look, onLook, user = { name: 'Rust
       </button>
 
       <div className="sb-brand">
-        <span className="tile tile-brand" aria-hidden="true">
-          oe
-        </span>
+        <span className="tile tile-brand" aria-hidden="true" />
         <span className="sb-label sb-brand-text">
           <strong>Saranjom</strong>
           <small>Tashkent wholesale</small>

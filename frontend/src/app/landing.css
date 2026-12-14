@@ -1,0 +1,22 @@
+/* The landing page (Landing.tsx). Layout is Tailwind; this is what it can't say simply. */
+
+/* Many frosted panels here, so nothing moves behind them, the glows included (see shell.css). */
+.lp .auth-glow {
+  animation: none;
+}
+
+/* A screen of the demo company: an opaque picture, so a plain frame (a frosted one would blur
+   what the picture hides anyway). */
+.lp-shot {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-top-color: var(--line-top);
+  border-radius: var(--radius);
+  box-shadow: var(--pop-shadow);
+}
+.lp-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}

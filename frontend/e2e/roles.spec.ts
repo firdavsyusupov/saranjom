@@ -9,7 +9,7 @@ test('a person whose role has no money sees no debts, and the server refuses the
   await api(page, 'POST', '/staff', { name: 'Sardor Karimov', login, password: PASSWORD, role_id: role.id })
 
   const staff = await (await browser.newContext()).newPage()
-  await staff.goto('/')
+  await staff.goto('/login')
   await staff.locator('#auth-login-login').fill(login)
   await staff.locator('#auth-login-password').fill(PASSWORD)
   await staff.getByRole('button', { name: t('submitLogin') }).click()
@@ -22,7 +22,7 @@ test('a person whose role has no money sees no debts, and the server refuses the
   await staff.context().close()
 })
 
-test('the demo button lets a visitor in as a guest who sees everything and changes nothing', async ({ page, browser }) => {
+test('the landing page lets a visitor in as a guest who sees everything and changes nothing', async ({ page, browser }) => {
   await signUp(page, 'Demo Savdo')
   const shop = await seedShop(page)
   const looks = ['customers.read', 'orders.read', 'money.read', 'products.read', 'stock.read', 'dashboard']
@@ -31,8 +31,11 @@ test('the demo button lets a visitor in as a guest who sees everything and chang
   await api(page, 'POST', '/staff', { name: 'Mehmon', login: 'e2emehmon', password: PASSWORD, role_id: role.id })
 
   const visitor = await (await browser.newContext()).newPage()
-  await visitor.goto('/')
-  await visitor.getByRole('button', { name: t('seeDemo') }).click()
+  // a shared link's source reaches the server (counted from its log)
+  const counted = visitor.waitForRequest((r) => r.url().endsWith('/api/v1/auth/demo?from=kanal-1'))
+  await visitor.goto('/?from=kanal-1')
+  await counted
+  await visitor.getByRole('button', { name: t('seeDemo') }).first().click()
   await expect(visitor.getByRole('button', { name: /Mehmon/ })).toBeVisible()
 
   await visitor.goto('/customers')
