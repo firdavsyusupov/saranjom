@@ -8,10 +8,12 @@
 		X-Content-Type-Options nosniff
 		X-Frame-Options DENY
 		Referrer-Policy strict-origin-when-cross-origin
-		# a demo, not a public site: search engines stay out
-		X-Robots-Tag "noindex, nofollow"
 		-Server
 	}
+	# search engines may list one page: the front page of a server with a public demo (ours, where the
+	# app shows its landing page). A firm's own copy, the app's other addresses and the API stay out.
+	@unlisted expression `"{$DEMO_LOGIN}" == "" || {path} != "/"`
+	header @unlisted X-Robots-Tag "noindex, nofollow"
 
 	# Caddy replaces any X-Forwarded-For a visitor sends with their real address
 	handle /api/* {

@@ -1,0 +1,4 @@
+# Anyone may read the site. Which pages may be listed is the server's X-Robots-Tag: only the front page
+# of the public site.
+User-agent: *
+Allow: /

@@ -45,10 +45,104 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="uz_UZ" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://saranjom.uz/" />
+    <!-- who we are, for search engines and AI assistants -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://saranjom.uz/#org",
+            "name": "Saranjom",
+            "url": "https://saranjom.uz/",
+            "logo": "https://saranjom.uz/apple-touch-icon.png",
+            "sameAs": ["https://t.me/saranjom_erp", "https://www.instagram.com/saranjomuz", "https://github.com/xelland042/saranjom"]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Saranjom",
+            "url": "https://saranjom.uz/",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "inLanguage": ["uz-Latn", "uz-Cyrl", "ru"],
+            "description": "Ulgurji savdo uchun dastur: qarzlar, ombor, buyurtmalar, kassa va foyda bir joyda. 1C bilan birga ishlaydi.",
+            "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+            "publisher": { "@id": "https://saranjom.uz/#org" }
+          }
+        ]
+      }
+    </script>
+    <!-- without JavaScript: the page's text below, and no loading logo -->
+    <noscript>
+      <style>
+        .boot {
+          display: none !important;
+        }
+        noscript {
+          display: block;
+          max-width: 40rem;
+          margin: 3rem auto;
+          padding: 0 1.25rem;
+          color: var(--text);
+          font-family: Onest, system-ui, sans-serif;
+          line-height: 1.5;
+        }
+        noscript h1 {
+          margin-bottom: 1rem;
+          font-size: 1.75rem;
+          font-weight: 700;
+        }
+        noscript h2 {
+          margin-top: 1.5rem;
+          font-size: 1.15rem;
+          font-weight: 600;
+        }
+        noscript p {
+          margin-bottom: 0.5rem;
+        }
+        noscript a {
+          color: inherit;
+          text-decoration: underline;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <div id="root"></div>
     <div class="boot" aria-hidden="true"><img src="/logo-small.svg" alt="" width="56" height="56" /></div>
+    <!-- The landing page's own words (lp* in src/app/i18n.ts, Uzbek) for whoever reads without JavaScript:
+         most AI assistants' crawlers, and people who turned it off. Keep the two in step. -->
+    <noscript>
+      <h1>Saranjom — ulgurji savdo uchun dastur</h1>
+      <p>
+        Qarzlar, ombor va foyda doim koʻz oldingizda. Kim qancha qarzdor, qaysi tovar tugayapti, oy oxirida qancha
+        foyda qoldi: daftar va Excelsiz, bir qarashda. 1C bilan birga ishlaydi.
+      </p>
+      <h2>Kim qancha qarzdor — bir roʻyxatda</h2>
+      <p>
+        Har bir mijozning qarzi valyutalar boʻyicha, muddati oʻtgani alohida. Toʻlov kelsa eng eski qarz yopiladi,
+        solishtirma dalolatnoma bir bosishda chiqadi.
+      </p>
+      <h2>Buyurtmadan yuk xatigacha</h2>
+      <p>
+        Mijozning oʻz narxlari bilan buyurtma, chegirma va QQS. Tasdiqlanganda tovar ombordan chiqadi, yuk xati chop
+        etiladi, qaytarishlar ham hisobga olinadi.
+      </p>
+      <h2>Oy oxirida qancha foyda qoldi</h2>
+      <p>
+        Sotuv, sotilgan tovar tannarxi va xarajatlar: sof foyda bir sahifada. Kassa va bankdagi pul ham shu yerda.
+      </p>
+      <h2>Ochiq kodli</h2>
+      <p>
+        Saranjom kodi hammaga ochiq (AGPL-3.0): uni
+        <a href="https://github.com/xelland042/saranjom">GitHubda</a> koʻrish va oʻz serveringizga oʻrnatish mumkin.
+      </p>
+      <p>
+        <a href="https://t.me/saranjom_erp">Telegram</a> · <a href="https://www.instagram.com/saranjomuz">Instagram</a>
+      </p>
+      <p>Dasturning oʻzi va demo uchun brauzerda JavaScript yoqilgan boʻlishi kerak.</p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
