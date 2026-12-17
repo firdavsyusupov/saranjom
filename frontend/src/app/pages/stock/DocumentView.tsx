@@ -3,20 +3,19 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { getRouteApi, Link } from '@tanstack/react-router'
-import { ArrowLeft, Ban, FileX } from 'lucide-react'
+import { ArrowLeft, Ban } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Skeleton } from '@/components/ui/skeleton'
-import { ApiError } from '../../api'
 import { formatDay, localDate } from '../../dates'
 import type { Key } from '../../i18n'
+import LoadError from '../../LoadError'
 import { currencyLabel, formatAmount, formatDecimal } from '../../money'
-import { EmptyState, PageHeader } from '../../Page'
+import { PageHeader } from '../../Page'
 import { usePrefs } from '../../prefs'
 import { documentQuery, KIND_LABEL, useStockMutations, warehousesQuery, type StockDocument } from '../../stock'
-import { Tile } from './Balances'
 import { useCan } from '../../session'
 
 const route = getRouteApi('/app/stock/documents/$documentId')
@@ -39,16 +38,10 @@ export default function DocumentView() {
       </div>
     )
   if (doc.isError) {
-    const missing = doc.error instanceof ApiError && (doc.error.status === 404 || doc.error.status === 422)
     return (
       <>
         {back}
-        <EmptyState
-          icon={<Tile icon={FileX} color="var(--violet)" />}
-          title={t(missing ? 'documentNotFound' : 'offline')}
-          text=""
-          action={!missing && <Button variant="secondary" onClick={() => doc.refetch()}>{t('retry')}</Button>}
-        />
+        <LoadError error={doc.error} missing="documentNotFound" retry={() => doc.refetch()} />
       </>
     )
   }

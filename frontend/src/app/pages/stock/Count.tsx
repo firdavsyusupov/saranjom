@@ -13,6 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Skeleton } from '@/components/ui/skeleton'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ApiError } from '../../api'
+import LoadError from '../../LoadError'
 import { formatDecimal } from '../../money'
 import { EmptyState, PageHeader } from '../../Page'
 import { usePrefs } from '../../prefs'
@@ -155,10 +156,7 @@ function Sheet({ warehouseId }: { warehouseId: number }) {
     )
   } else if (sheet.isError) {
     body = (
-      <div className="grid justify-items-center gap-3 px-6 py-14 text-center">
-        <p>{t('offline')}</p>
-        <Button variant="secondary" onClick={() => sheet.refetch()}>{t('retry')}</Button>
-      </div>
+      <LoadError bare error={sheet.error} retry={() => sheet.refetch()} />
     )
   } else if (visible.length === 0) {
     body = <EmptyState bare icon={<Tile icon={SearchX} />} title={t('nothingFound')} text={rows.length ? t('countNothingShown') : t('noProductsText')} />

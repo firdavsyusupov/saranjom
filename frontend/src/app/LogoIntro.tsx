@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { back, CELL, clamp, drawCarton, inOut, LAST as AMBER, mix, ORANGE, out, PITCH, PLACES as ORDER, reduced, span, STEP, X0, Y0 } from './rack'
 
 // The landing page's logo, animated once as the page opens (about 4.5 s): a blueprint of the rack drawn in 3D
 // line by line, with a dashed place left for the last carton; the view turns to face it and the drawing
@@ -7,24 +8,12 @@ import { useEffect, useRef, useState } from 'react'
 // function of time, drawn on a canvas; when it ends, public/logo.svg takes its place: keep the two in step.
 // Nothing moves at reduced motion. Only for large places: at app sizes the motion reads as a flicker.
 
-// the layout, in the logo's units (the tile is 0..100), as in logo.svg
-const CELL = 10.5
-const STEP = CELL + 3
-const PITCH = 14
-const X0 = 24.5
-const Y0 = 16
 const POST_TOP = 12
 const POST_BOTTOM = 87.6
-// the white cartons in the order they go in, along the S from its top; the amber one (top right) comes last
-const ORDER = [[2, 0], [1, 0], [0, 1], [1, 2], [2, 2], [3, 3], [2, 4], [1, 4], [0, 4]]
-const AMBER = [3, 0]
-const WHITE = ['#fff', '#d9e4ff', '#7d9cf0']
-const ORANGE = ['#ffb547', '#ffd58f', '#e8902a']
 const at = ([col, row]: number[]) => [X0 + col * STEP, Y0 + row * PITCH]
 const shelfY = (i: number) => Y0 + i * PITCH + CELL + 0.4
 // puffs of dust from under the amber carton's two bottom corners: side, how far out, how far up, size
 const DUST = [[-1, 4.5, -2.2, 0.7], [-1, 6.5, -0.6, 0.9], [-1, 3, -3.4, 0.7], [1, 4.5, -2.2, 0.7], [1, 6.5, -0.6, 0.9], [1, 3, -3.4, 0.7]]
-const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const SPEED = 1.35 // the reel's timeline, played faster
 const T = { posts: 0.35, shelves: 0.7, braces: 1.25, boxes: 1.35, place: 2.0, turn: 2.6, turnFor: 1.1, solid: 3.5, fill: 3.8, fall: 4.55, fallFor: 0.44, sweep: 5.25 }
@@ -33,12 +22,6 @@ const END = T.sweep + 1.1
 const D = 20 // the rack's depth, seen only in the blueprint
 const ABOVE = 80 // room above the tile, in logo units, for the amber carton's fall
 
-const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
-const span = (t: number, t0: number, d: number) => clamp((t - t0) / d)
-const mix = (a: number, b: number, k: number) => a + (b - a) * k
-const inOut = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2)
-const out = (k: number) => 1 - Math.pow(1 - k, 3)
-const back = (k: number, s = 1.2) => 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2)
 const rad = (d: number) => (d * Math.PI) / 180
 
 type Vec = [number, number, number]
@@ -77,26 +60,6 @@ function project([x, y, z]: Vec, yaw: number, pitch: number, scale: number) {
   const x1 = x * Math.cos(yaw) + z * Math.sin(yaw)
   const z1 = -x * Math.sin(yaw) + z * Math.cos(yaw)
   return [50 + x1 * scale, 50 + (y * Math.cos(pitch) - z1 * Math.sin(pitch)) * scale]
-}
-
-function drawCarton(ctx: CanvasRenderingContext2D, x: number, y: number, [body, lid, tape] = WHITE) {
-  const h = CELL * 0.34
-  ctx.fillStyle = body
-  ctx.beginPath()
-  ctx.roundRect(x, y, CELL, CELL, 2)
-  ctx.fill()
-  ctx.fillStyle = lid
-  ctx.beginPath()
-  ctx.moveTo(x, y + h)
-  ctx.lineTo(x, y + 2)
-  ctx.quadraticCurveTo(x, y, x + 2, y)
-  ctx.lineTo(x + CELL - 2, y)
-  ctx.quadraticCurveTo(x + CELL, y, x + CELL, y + 2)
-  ctx.lineTo(x + CELL, y + h)
-  ctx.closePath()
-  ctx.fill()
-  ctx.fillStyle = tape
-  ctx.fillRect(x + CELL * 0.41, y, CELL * 0.18, h)
 }
 
 // one frame at time t (the reel's seconds), in logo units; px is one CSS pixel in them, for line widths

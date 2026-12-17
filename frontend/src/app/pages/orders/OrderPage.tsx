@@ -4,7 +4,7 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { getRouteApi, Link, useNavigate } from '@tanstack/react-router'
-import { AlertCircle, ArrowLeft, Ban, FileX, Plus, Printer, TriangleAlert, Undo2, X } from 'lucide-react'
+import { AlertCircle, ArrowLeft, Ban, Plus, Printer, TriangleAlert, Undo2, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -14,14 +14,15 @@ import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Textarea } from '@/components/ui/textarea'
-import { ApiError, invalidFields } from '../../api'
+import { invalidFields } from '../../api'
 import { customerQuery, searchCustomers, type CustomerRow } from '../../customers'
 import { formatDay, isoToday, localDate } from '../../dates'
 import Field from '../../Field'
 import type { Key } from '../../i18n'
+import LoadError from '../../LoadError'
 import { currencyLabel, formatAmount, formatDecimal, formatMoney, parseAmount, parsePositive } from '../../money'
 import { orderQuery, payState, STATUS_LABEL, useOrderMutations, vatOn, vatRatesQuery, type Order } from '../../orders'
-import { EmptyState, PageHeader } from '../../Page'
+import { PageHeader } from '../../Page'
 import Picker from '../../Picker'
 import { usePrefs } from '../../prefs'
 import { priceListsQuery, type Product } from '../../products'
@@ -29,7 +30,6 @@ import ProductPicker from '../../ProductPicker'
 import { useCan, useMe } from '../../session'
 import { balancesQuery, warehousesQuery } from '../../stock'
 import Timeline from '../../Timeline'
-import { Tile } from '../stock/Balances'
 import CustomerTasks from '../tasks/CustomerTasks'
 import { PayBadge } from './PayBadge'
 import ReturnDialog from './ReturnDialog'
@@ -65,16 +65,10 @@ export function ExistingOrder() {
     </Link>
   )
   if (order.isError) {
-    const missing = order.error instanceof ApiError && (order.error.status === 404 || order.error.status === 422)
     return (
       <>
         {back}
-        <EmptyState
-          icon={<Tile icon={FileX} color="var(--violet)" />}
-          title={t(missing ? 'orderNotFound' : 'offline')}
-          text=""
-          action={!missing && <Button variant="secondary" onClick={() => order.refetch()}>{t('retry')}</Button>}
-        />
+        <LoadError error={order.error} missing="orderNotFound" retry={() => order.refetch()} />
       </>
     )
   }

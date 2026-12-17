@@ -8,11 +8,11 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Skeleton } from '@/components/ui/skeleton'
-import { ApiError } from '../../api'
 import { customerQuery, useCustomerMutations, type Contact, type Customer } from '../../customers'
 import { formatDay } from '../../dates'
+import LoadError from '../../LoadError'
 import { currencyLabel, formatMoney } from '../../money'
-import { EmptyState, PageHeader } from '../../Page'
+import { PageHeader } from '../../Page'
 import { usePrefs } from '../../prefs'
 import { priceListsQuery } from '../../products'
 import { ContactForm, DeleteContact } from './ContactForm'
@@ -51,22 +51,10 @@ export default function CustomerDetail() {
     )
   }
   if (query.isError) {
-    const missing = query.error instanceof ApiError && (query.error.status === 404 || query.error.status === 422)
     return (
       <>
         {back}
-        <EmptyState
-          icon={tile(UserX, 'var(--violet)')}
-          title={t(missing ? 'customerNotFound' : 'offline')}
-          text={missing ? t('customerNotFoundText') : ''}
-          action={
-            !missing && (
-              <Button variant="secondary" onClick={() => query.refetch()}>
-                {t('retry')}
-              </Button>
-            )
-          }
-        />
+        <LoadError error={query.error} missing="customerNotFound" retry={() => query.refetch()} />
       </>
     )
   }

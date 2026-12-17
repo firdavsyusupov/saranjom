@@ -4,23 +4,22 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { getRouteApi, Link } from '@tanstack/react-router'
-import { ArrowLeft, Ban, FileX, Printer } from 'lucide-react'
+import { ArrowLeft, Ban, Printer } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Skeleton } from '@/components/ui/skeleton'
-import { ApiError } from '../../api'
 import { formatDay, localDate } from '../../dates'
 import type { Key } from '../../i18n'
+import LoadError from '../../LoadError'
 import { formatAmount, formatDecimal, formatMoney } from '../../money'
 import { returnQuery, useOrderMutations, type SalesReturn } from '../../orders'
-import { EmptyState, PageHeader } from '../../Page'
+import { PageHeader } from '../../Page'
 import { usePrefs } from '../../prefs'
 import { useCan, useMe } from '../../session'
 import { warehousesQuery } from '../../stock'
 import Timeline from '../../Timeline'
-import { Tile } from '../stock/Balances'
 
 const route = getRouteApi('/app/returns/$returnId')
 
@@ -38,16 +37,10 @@ export default function ReturnPage() {
     </Link>
   )
   if (ret.isError) {
-    const missing = ret.error instanceof ApiError && (ret.error.status === 404 || ret.error.status === 422)
     return (
       <>
         {back}
-        <EmptyState
-          icon={<Tile icon={FileX} color="var(--violet)" />}
-          title={t(missing ? 'returnNotFound' : 'offline')}
-          text=""
-          action={!missing && <Button variant="secondary" onClick={() => ret.refetch()}>{t('retry')}</Button>}
-        />
+        <LoadError error={ret.error} missing="returnNotFound" retry={() => ret.refetch()} />
       </>
     )
   }

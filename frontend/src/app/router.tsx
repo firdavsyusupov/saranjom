@@ -1,6 +1,7 @@
-// The app's addresses. Logged-out visitors get the landing page at / and the login screen at any other
-// address; after login they stay on the page they asked for (from /login and /signup, the home page).
+// The app's addresses. Logged-out visitors get the landing page at /, the login screen at any other of them
+// and the not-found page at an unknown one; after login they stay on the page they asked for (from /login and /signup, the home page).
 import { createRootRoute, createRoute, createRouter, lazyRouteComponent, Outlet } from '@tanstack/react-router'
+import Crash, { FullCrash } from './Crash'
 import Gate from './Gate'
 import Dashboard from './pages/home/Dashboard'
 import CustomerDetail from './pages/customers/CustomerDetail'
@@ -33,16 +34,12 @@ import { REPORT_BY, type ReportBy } from './reports'
 import { PRIORITIES, type Priority } from './tasks'
 import { KINDS, type Kind, type Show } from './stock'
 
-// unknown addresses get the same login-or-app frame, with the not-found message as the page
 const root = createRootRoute({
   component: Outlet,
-  notFoundComponent: () => (
-    <Gate>
-      <NotFound />
-    </Gate>
-  ),
+  notFoundComponent: () => <Gate lost={<NotFound />} />,
+  errorComponent: FullCrash,
 })
-const app = createRoute({ getParentRoute: () => root, id: 'app', component: Gate })
+const app = createRoute({ getParentRoute: () => root, id: 'app', component: () => <Gate />, errorComponent: FullCrash })
 // the owner's overview
 const home = createRoute({ getParentRoute: () => app, path: '/', component: Dashboard })
 // the landing page's buttons: Gate shows the login card on its tab, or sends someone logged in home
@@ -241,8 +238,9 @@ const prototype = createRoute({
 
 const tree = root.addChildren([app.addChildren([home, login, signup, orders, newOrder, ordersReport, order, salesReturn, debts, payments, cash, profit, tasks, customers, customer, statement, products, product, stock, stockCount, stockDocuments, newStockDocument, stockDocument, suppliers, supplier, staff]), ...(import.meta.env.DEV ? [prototype] : [])])
 
-// 'root': unknown addresses always use the root's not-found page, which keeps the login-or-app frame
-export const router = createRouter({ routeTree: tree, notFoundMode: 'root' })
+// 'root': unknown addresses always use the root's not-found page. A page that breaks while drawing shows Crash in
+// its place, with the dock still there.
+export const router = createRouter({ routeTree: tree, notFoundMode: 'root', defaultErrorComponent: Crash })
 
 declare module '@tanstack/react-router' {
   interface Register {

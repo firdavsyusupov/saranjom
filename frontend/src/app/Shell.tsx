@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Link, Navigate, useNavigate, useRouterState } from '@tanstack/react-router'
-import { CheckSquare, ChevronRight, KeyRound, LayoutDashboard, Lock, UserCog, ChevronsUpDown, Languages, Layers, LogOut, Menu, Moon, Package, Search, ShoppingCart, Users, Wallet, Warehouse } from 'lucide-react'
+import { CheckSquare, ChevronRight, KeyRound, LayoutDashboard, UserCog, ChevronsUpDown, Languages, Layers, LogOut, Menu, Moon, Package, Search, ShoppingCart, Users, Wallet, Warehouse } from 'lucide-react'
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup,
   DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger,
@@ -15,11 +15,11 @@ import { Toaster } from '@/components/ui/sonner'
 import type { Me, Permission } from './api'
 import { EmptyState } from './Page'
 import PasswordDialog from './PasswordDialog'
-import { Tile } from './pages/stock/Balances'
 import Backdrop from './Backdrop'
 import { LANGS, type Key, type Lang } from './i18n'
 import { toggleLook, usePrefs } from './prefs'
 import { useLogout } from './session'
+import ShelfPicture from './ShelfPicture'
 import { taskSummary } from './tasks'
 import '@/playground/spatial.css'
 import '@/playground/sidebar.css'
@@ -311,7 +311,7 @@ export default function Shell({ me, children }: { me: Me; children: ReactNode })
           section.to === '/' && sections[0] ? (
             <Navigate to={sections[0].to} replace />
           ) : (
-            <EmptyState icon={<Tile icon={Lock} color="var(--violet)" />} title={t('noAccess')} text={t('noAccessText')} />
+            <EmptyState icon={<ShelfPicture kind="locked" />} title={t('noAccess')} text={t('noAccessText')} />
           )
         ) : (
           children

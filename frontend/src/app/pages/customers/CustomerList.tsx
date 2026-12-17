@@ -12,6 +12,7 @@ import { customerList } from '../../customers'
 import ImportDialog from '../../ImportDialog'
 import { formatDay, localDate } from '../../dates'
 import { ExportButton, SortHeader } from '../../ListTools'
+import LoadError from '../../LoadError'
 import { formatMoney } from '../../money'
 import { EmptyState, PageHeader } from '../../Page'
 import { usePrefs } from '../../prefs'
@@ -62,12 +63,7 @@ export default function CustomerList() {
     )
   } else if (list.isError) {
     body = (
-      <div className="grid justify-items-center gap-3 px-6 py-14 text-center">
-        <p>{t('offline')}</p>
-        <Button variant="secondary" onClick={() => list.refetch()}>
-          {t('retry')}
-        </Button>
-      </div>
+      <LoadError bare error={list.error} retry={() => list.refetch()} />
     )
   } else if (rows.length === 0) {
     body = q ? (

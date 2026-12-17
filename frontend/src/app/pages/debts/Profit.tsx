@@ -5,11 +5,11 @@ import type { CSSProperties, ReactNode } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { getRouteApi, Link } from '@tanstack/react-router'
 import { TriangleAlert } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { CATEGORY_LABEL, profitQuery } from '../../cash'
 import { isoToday } from '../../dates'
 import { DateRange, presetRange } from '../../ListTools'
+import LoadError from '../../LoadError'
 import { formatMoney } from '../../money'
 import { usePrefs } from '../../prefs'
 import MoneyHeader from './MoneyHeader'
@@ -40,10 +40,7 @@ export default function Profit() {
     body = <Skeleton className="m-5 h-64 rounded-xl" />
   } else if (report.isError || !p) {
     body = (
-      <div className="grid justify-items-center gap-3 px-6 py-14 text-center">
-        <p>{t('offline')}</p>
-        <Button variant="secondary" onClick={() => report.refetch()}>{t('retry')}</Button>
-      </div>
+      <LoadError bare error={report.error} retry={() => report.refetch()} />
     )
   } else {
     const margin = Number(p.sales) > 0 ? Math.round((Number(p.gross) / Number(p.sales)) * 100) : null

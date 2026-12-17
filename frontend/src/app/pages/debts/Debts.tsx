@@ -12,6 +12,7 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { daysSince, formatDay, localDate } from '../../dates'
 import { debtList, type DebtSort } from '../../debts'
 import { ExportButton } from '../../ListTools'
+import LoadError from '../../LoadError'
 import { formatMoney } from '../../money'
 import { EmptyState } from '../../Page'
 import { usePrefs } from '../../prefs'
@@ -42,10 +43,7 @@ export default function Debts() {
     )
   } else if (list.isError) {
     body = (
-      <div className="grid justify-items-center gap-3 px-6 py-14 text-center">
-        <p>{t('offline')}</p>
-        <Button variant="secondary" onClick={() => list.refetch()}>{t('retry')}</Button>
-      </div>
+      <LoadError bare error={list.error} retry={() => list.refetch()} />
     )
   } else if (rows.length === 0) {
     body =

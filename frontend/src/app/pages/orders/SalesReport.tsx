@@ -5,12 +5,12 @@ import type { CSSProperties } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { getRouteApi, Link } from '@tanstack/react-router'
 import { ArrowLeft, BarChart3, TriangleAlert } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { isoToday } from '../../dates'
 import type { Key } from '../../i18n'
 import { DateRange, ExportButton, presetRange, SortHeader } from '../../ListTools'
+import LoadError from '../../LoadError'
 import { formatMoney } from '../../money'
 import { EmptyState, PageHeader } from '../../Page'
 import { usePrefs } from '../../prefs'
@@ -57,10 +57,7 @@ export default function SalesReport() {
     )
   } else if (report.isError || !r) {
     body = (
-      <div className="grid justify-items-center gap-3 px-6 py-14 text-center">
-        <p>{t('offline')}</p>
-        <Button variant="secondary" onClick={() => report.refetch()}>{t('retry')}</Button>
-      </div>
+      <LoadError bare error={report.error} retry={() => report.refetch()} />
     )
   } else if (r.items.length === 0) {
     body = <EmptyState bare icon={<Tile icon={BarChart3} color="var(--green)" />} title={t('noSales')} text={t('noSalesText')} />

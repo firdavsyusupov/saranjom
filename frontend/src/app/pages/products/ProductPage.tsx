@@ -3,20 +3,19 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { getRouteApi, Link } from '@tanstack/react-router'
-import { Archive, ArchiveRestore, ArrowLeft, PackageX, Pencil } from 'lucide-react'
+import { Archive, ArchiveRestore, ArrowLeft, Pencil } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
-import { ApiError } from '../../api'
 import { formatDay, localDate } from '../../dates'
+import LoadError from '../../LoadError'
 import { formatDecimal, formatMoney } from '../../money'
-import { EmptyState, PageHeader } from '../../Page'
+import { PageHeader } from '../../Page'
 import { usePrefs } from '../../prefs'
 import { categoriesQuery, movementsQuery, priceListsQuery, productQuery, ratesQuery, useEquivalent, useProductMutations, type Movement, type Product } from '../../products'
 import { balancesQuery, KIND_LABEL, warehousesQuery } from '../../stock'
 import Timeline from '../../Timeline'
-import { Tile } from '../stock/Balances'
 import ProductForm from './ProductForm'
 import { useCan } from '../../session'
 
@@ -40,16 +39,10 @@ export default function ProductPage() {
       </div>
     )
   if (query.isError) {
-    const missing = query.error instanceof ApiError && (query.error.status === 404 || query.error.status === 422)
     return (
       <>
         {back}
-        <EmptyState
-          icon={<Tile icon={PackageX} color="var(--violet)" />}
-          title={t(missing ? 'productNotFound' : 'offline')}
-          text=""
-          action={!missing && <Button variant="secondary" onClick={() => query.refetch()}>{t('retry')}</Button>}
-        />
+        <LoadError error={query.error} missing="productNotFound" retry={() => query.refetch()} />
       </>
     )
   }

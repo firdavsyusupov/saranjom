@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { dashboardQuery, type Dashboard as Data } from '../../dashboard'
 import { daysSince, formatDate, formatDay, isoToday, localDate } from '../../dates'
+import LoadError from '../../LoadError'
 import { formatDecimal, formatMoney } from '../../money'
 import { payState, STATUS_LABEL } from '../../orders'
 import { PageHeader } from '../../Page'
@@ -64,10 +65,7 @@ export default function Dashboard() {
           <Skeleton className="h-64 rounded-(--radius)" />
         </div>
       ) : data.isError ? (
-        <div className="glass grid justify-items-center gap-3 px-6 py-14 text-center">
-          <p>{t('offline')}</p>
-          <Button variant="secondary" onClick={() => data.refetch()}>{t('retry')}</Button>
-        </div>
+        <LoadError error={data.error} retry={() => data.refetch()} />
       ) : (
         <Loaded d={data.data} />
       )}

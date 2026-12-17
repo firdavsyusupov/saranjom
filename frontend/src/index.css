@@ -57,6 +57,9 @@
   --violet: #b197fc;
   --red: #f87171;
   --gold: #e3b553;
+  /* the logo's amber carton, the same in every look */
+  --carton: #ffb547;
+  --on-carton: #2e1a00;
   --radius: 26px;
   --blur: blur(26px) saturate(150%);
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);

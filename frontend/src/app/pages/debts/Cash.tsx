@@ -14,6 +14,7 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { CATEGORY_LABEL, KIND_LABEL, MONEY_KINDS, moneyList, PLACE_LABEL, PLACES, useMoneyMutations, type Balance, type MoneyFilters, type MoneyKind, type MoneyRow, type Place } from '../../cash'
 import { formatDay, localDate } from '../../dates'
 import { DateRange, ExportButton } from '../../ListTools'
+import LoadError from '../../LoadError'
 import { currencyLabel, formatMoney } from '../../money'
 import { EmptyState } from '../../Page'
 import { usePrefs } from '../../prefs'
@@ -57,10 +58,7 @@ export default function Cash() {
     )
   } else if (list.isError) {
     body = (
-      <div className="grid justify-items-center gap-3 px-6 py-14 text-center">
-        <p>{t('offline')}</p>
-        <Button variant="secondary" onClick={() => list.refetch()}>{t('retry')}</Button>
-      </div>
+      <LoadError bare error={list.error} retry={() => list.refetch()} />
     )
   } else if (rows.length === 0) {
     body =

@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { formatDay, localDate } from '../../dates'
+import LoadError from '../../LoadError'
 import { EmptyState } from '../../Page'
 import { usePrefs } from '../../prefs'
 import { documentList, KIND_LABEL, KINDS, warehousesQuery, type Kind } from '../../stock'
@@ -37,10 +38,7 @@ export default function Documents() {
     )
   } else if (list.isError) {
     body = (
-      <div className="grid justify-items-center gap-3 px-6 py-14 text-center">
-        <p>{t('offline')}</p>
-        <Button variant="secondary" onClick={() => list.refetch()}>{t('retry')}</Button>
-      </div>
+      <LoadError bare error={list.error} retry={() => list.refetch()} />
     )
   } else if (rows.length === 0) {
     body = <EmptyState bare icon={<Tile icon={FileText} />} title={t('noDocuments')} text={t('noDocumentsText')} />

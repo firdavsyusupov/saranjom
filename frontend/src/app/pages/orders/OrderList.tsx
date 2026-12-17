@@ -12,6 +12,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { formatDay, localDate } from '../../dates'
 import { DateRange, ExportButton, SortHeader } from '../../ListTools'
+import LoadError from '../../LoadError'
 import { formatMoney } from '../../money'
 import { orderList, PAY_LABEL, payState, STATUS_LABEL, STATUSES, type OrderFilters, type PaymentFilter, type Status } from '../../orders'
 import { EmptyState, PageHeader } from '../../Page'
@@ -62,10 +63,7 @@ export default function OrderList() {
     )
   } else if (list.isError) {
     body = (
-      <div className="grid justify-items-center gap-3 px-6 py-14 text-center">
-        <p>{t('offline')}</p>
-        <Button variant="secondary" onClick={() => list.refetch()}>{t('retry')}</Button>
-      </div>
+      <LoadError bare error={list.error} retry={() => list.refetch()} />
     )
   } else if (rows.length === 0) {
     body = filtered ? (

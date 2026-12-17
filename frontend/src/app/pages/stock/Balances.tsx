@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Skeleton } from '@/components/ui/skeleton'
 import type { Key } from '../../i18n'
 import { ExportButton } from '../../ListTools'
+import LoadError from '../../LoadError'
 import { formatDecimal } from '../../money'
 import { EmptyState } from '../../Page'
 import { usePrefs } from '../../prefs'
@@ -56,10 +57,7 @@ export default function Balances() {
     )
   } else if (list.isError) {
     body = (
-      <div className="grid justify-items-center gap-3 px-6 py-14 text-center">
-        <p>{t('offline')}</p>
-        <Button variant="secondary" onClick={() => list.refetch()}>{t('retry')}</Button>
-      </div>
+      <LoadError bare error={list.error} retry={() => list.refetch()} />
     )
   } else if (rows.length === 0) {
     body =

@@ -14,6 +14,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { formatDay, localDate } from '../../dates'
 import { METHOD_LABEL, METHODS, paymentList, useDebtMutations, type Method, type Payment, type PaymentFilters } from '../../debts'
 import { DateRange, ExportButton, SortHeader } from '../../ListTools'
+import LoadError from '../../LoadError'
 import { currencyLabel, formatDecimal, formatMoney } from '../../money'
 import { EmptyState } from '../../Page'
 import { usePrefs } from '../../prefs'
@@ -54,10 +55,7 @@ export default function Payments() {
     )
   } else if (list.isError) {
     body = (
-      <div className="grid justify-items-center gap-3 px-6 py-14 text-center">
-        <p>{t('offline')}</p>
-        <Button variant="secondary" onClick={() => list.refetch()}>{t('retry')}</Button>
-      </div>
+      <LoadError bare error={list.error} retry={() => list.refetch()} />
     )
   } else if (rows.length === 0) {
     body = q || from || to || method ? (

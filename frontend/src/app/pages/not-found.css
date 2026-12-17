@@ -1,0 +1,119 @@
+/* The not-found page (NotFound.tsx): the picture takes the room the text leaves. */
+.lost {
+  display: grid;
+  grid-template-rows: minmax(300px, 1fr) auto;
+  width: 100%;
+  min-height: calc(100dvh - 68px);
+}
+.lost-art {
+  position: relative;
+}
+/* narrow: the bubble opens under the rack, so the picture is taller (lostRack.ts, "under") */
+@media (max-width: 1180px) {
+  .lost {
+    grid-template-rows: minmax(410px, 1fr) auto;
+  }
+}
+@media (max-width: 767px) {
+  .lost {
+    min-height: calc(100dvh - 130px);
+  }
+}
+
+/* the carton speaks, in its own yellow: the largest text after the 404 itself; lostRack.ts places it */
+.lost-bubble {
+  position: absolute;
+  width: max-content;
+  max-width: min(350px, calc(100% - 32px));
+  padding: 16px 22px 18px;
+  border-radius: 24px;
+  background: var(--carton);
+  color: var(--on-carton);
+  font-size: clamp(20px, 1.75vw, 24px);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  box-shadow: var(--pop-shadow);
+  transform-origin: var(--tail) 100%;
+  animation: lost-pop 0.45s var(--spring) both;
+}
+.lost-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  left: calc(var(--tail) - 11px);
+  width: 22px;
+  height: 22px;
+  border-radius: 0 0 6px;
+  background: inherit;
+  rotate: 45deg;
+}
+.lost-bubble.is-under {
+  transform-origin: var(--tail) 0;
+}
+.lost-bubble.is-under::after {
+  top: -9px;
+  bottom: auto;
+  border-radius: 6px 0 0;
+}
+.lost-bubble > span {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  white-space: pre;
+  animation: lost-word 0.3s var(--spring) both;
+}
+
+/* over the amber carton, which moves: a finger's width around its middle */
+.lost-hit {
+  position: absolute;
+  top: -36px;
+  left: -36px;
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.lost-hit:focus-visible {
+  outline: 3px solid var(--accent);
+}
+
+.lost-text {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: center;
+  text-wrap: balance;
+}
+.lost-text h1 {
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+/* the waves' bright edges pass behind the words */
+[data-look='glass'] .lost-text :is(h1, p) {
+  text-shadow: 0 1px 10px var(--overlay);
+}
+
+@keyframes lost-pop {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+@keyframes lost-word {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lost-bubble,
+  .lost-bubble > span {
+    animation: none;
+  }
+}

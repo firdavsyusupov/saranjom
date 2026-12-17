@@ -12,6 +12,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { daysSince } from '../../dates'
 import type { Key } from '../../i18n'
+import LoadError from '../../LoadError'
 import { EmptyState, PageHeader } from '../../Page'
 import { usePrefs } from '../../prefs'
 import { PRIORITIES, PRIORITY_COLOR, PRIORITY_KEY, stagesQuery, taskList, type Task, type TaskFilters } from '../../tasks'
@@ -69,10 +70,7 @@ export default function Tasks() {
     )
   } else if (list.isError) {
     body = (
-      <div className="glass grid justify-items-center gap-3 px-6 py-14 text-center">
-        <p>{t('offline')}</p>
-        <Button variant="secondary" onClick={() => list.refetch()}>{t('retry')}</Button>
-      </div>
+      <LoadError error={list.error} retry={() => list.refetch()} />
     )
   } else if (view === 'board') {
     body = filtered && tasks.length === 0 ? <Nothing /> : <Board stages={stages} tasks={tasks} onOpen={open} />

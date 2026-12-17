@@ -3,20 +3,19 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { getRouteApi, Link } from '@tanstack/react-router'
-import { Archive, ArchiveRestore, ArrowLeft, Ban, Banknote, Pencil, PlusCircle, Truck } from 'lucide-react'
+import { Archive, ArchiveRestore, ArrowLeft, Ban, Banknote, Pencil, PlusCircle } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
-import { ApiError } from '../../api'
 import { formatDay, localDate } from '../../dates'
 import { METHOD_LABEL } from '../../debts'
+import LoadError from '../../LoadError'
 import { formatMoney } from '../../money'
-import { EmptyState, PageHeader } from '../../Page'
+import { PageHeader } from '../../Page'
 import { usePrefs } from '../../prefs'
 import { useCan } from '../../session'
 import { supplierArrivals, supplierPayments, supplierQuery, useSupplierMutations, type Supplier, type SupplierPayment } from '../../suppliers'
-import { Tile } from './Balances'
 import SupplierForm from './SupplierForm'
 import SupplierPayDialog from './SupplierPayDialog'
 
@@ -40,16 +39,10 @@ export default function SupplierPage() {
       </div>
     )
   if (query.isError) {
-    const missing = query.error instanceof ApiError && (query.error.status === 404 || query.error.status === 422)
     return (
       <>
         {back}
-        <EmptyState
-          icon={<Tile icon={Truck} color="var(--violet)" />}
-          title={t(missing ? 'supplierNotFound' : 'offline')}
-          text=""
-          action={!missing && <Button variant="secondary" onClick={() => query.refetch()}>{t('retry')}</Button>}
-        />
+        <LoadError error={query.error} missing="supplierNotFound" retry={() => query.refetch()} />
       </>
     )
   }

@@ -13,6 +13,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { customerQuery } from '../../customers'
 import { formatDay, isoToday, localDate } from '../../dates'
 import { customerBalancesQuery, statementQuery, type StatementRow } from '../../debts'
+import LoadError from '../../LoadError'
 import { currencyLabel, formatAmount } from '../../money'
 import { PageHeader } from '../../Page'
 import { usePrefs } from '../../prefs'
@@ -109,10 +110,7 @@ export default function StatementPage() {
             ))}
           </div>
         ) : s.isError ? (
-          <div className="grid justify-items-center gap-3 px-6 py-14 text-center">
-            <p>{t('offline')}</p>
-            <Button variant="secondary" onClick={() => s.refetch()}>{t('retry')}</Button>
-          </div>
+          <LoadError bare error={s.error} retry={() => s.refetch()} />
         ) : (
           <table className="w-full table-fixed text-sm">
             <caption className="sr-only">
